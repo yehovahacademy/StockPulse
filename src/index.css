@@ -273,6 +273,77 @@ html.theme-switching, html.theme-switching * {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
   }
+
+  /* ── AI assistant ─────────────────────────────────────── */
+  .chat-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-mist-500);
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .chat-action:not(:disabled):hover { color: var(--color-fg); background: var(--color-ink-700); }
+  .chat-action:disabled { opacity: 0.4; cursor: not-allowed; }
+  .chat-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.7rem;
+    padding: 0.45rem;
+    color: var(--color-mist-400);
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .chat-icon-btn:hover { color: var(--color-fg); background: var(--color-ink-700); }
+  .chat-kbd {
+    border: 1px solid var(--color-line);
+    border-bottom-width: 2px;
+    border-radius: 0.35rem;
+    padding: 0 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-mist-400);
+    background: var(--color-ink-800);
+  }
+  .chat-dot { animation: chat-dot 1.1s ease-in-out infinite; }
+  @keyframes chat-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  .chat-shimmer {
+    background: linear-gradient(90deg, var(--color-mist-500) 0%, var(--color-fg) 50%, var(--color-mist-500) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 2.2s linear infinite;
+  }
+  /* Rotating gradient border that follows the avatar's rounded corners */
+  .chat-orb-ring {
+    padding: 2px;
+    background: conic-gradient(from var(--chat-angle), var(--color-violet), var(--color-cyan), transparent 65%, var(--color-violet));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: chat-angle 1.3s linear infinite;
+  }
+  .chat-launcher-glow {
+    background: conic-gradient(from var(--chat-angle), var(--color-violet), var(--color-cyan), var(--color-up), var(--color-violet));
+    animation: chat-angle 5s linear infinite;
+    filter: blur(14px);
+  }
+  @keyframes chat-angle {
+    to { --chat-angle: 360deg; }
+  }
+}
+
+@property --chat-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @media (prefers-reduced-motion: reduce) {

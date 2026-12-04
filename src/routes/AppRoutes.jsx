@@ -13,6 +13,7 @@ const Stocks = lazy(() => import("../pages/Stocks/Stocks"));
 const StockDetail = lazy(() => import("../pages/Stocks/StockDetail"));
 const Watchlist = lazy(() => import("../pages/Watchlist/Watchlist"));
 const Portfolio = lazy(() => import("../pages/Portfolio/Portfolio"));
+const Assistant = lazy(() => import("../pages/Assistant/Assistant"));
 const NotFound = lazy(() => import("../pages/NotFound"));
 
 function PageLoader() {
@@ -41,6 +42,7 @@ export default function AppRoutes() {
             <Route path="/stocks/:symbol" element={<StockDetail />} />
             <Route path="/watchlist" element={<Watchlist />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/assistant" element={<Assistant />} />
           </Route>
         </Route>
 

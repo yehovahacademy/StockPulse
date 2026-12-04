@@ -41,6 +41,10 @@ export function AuthProvider({ children }) {
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+    // Drop any saved AI-assistant conversations (see ChatContext)
+    Object.keys(sessionStorage)
+      .filter((k) => k.startsWith("stockpulse_chat_"))
+      .forEach((k) => sessionStorage.removeItem(k));
     setToken(null);
     setUser(null);
   }, []);

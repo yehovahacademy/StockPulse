@@ -10,12 +10,15 @@ import { useIntro } from "../context/IntroContext";
 import { useAsync } from "../hooks/useAsync";
 import { getDashboard } from "../services/dashboardService";
 import { firstName, formatUSD, formatPct } from "../utils/format";
+import { ChatProvider } from "../context/ChatContext";
+import ChatLauncher from "../components/chat/ChatLauncher";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
   { to: "/stocks", label: "Stocks", icon: "stocks" },
   { to: "/watchlist", label: "Watchlist", icon: "watchlist" },
   { to: "/portfolio", label: "Portfolio", icon: "portfolio" },
+  { to: "/assistant", label: "AI Assistant", icon: "sparkles" },
 ];
 
 const COLLAPSE_KEY = "stockpulse_sidebar_collapsed";
@@ -219,6 +222,7 @@ export default function AppLayout() {
   useEffect(() => setDrawer(false), [location.pathname]);
 
   return (
+    <ChatProvider>
     <div className="min-h-screen">
       {/* Desktop sidebar */}
       <aside
@@ -306,6 +310,10 @@ export default function AppLayout() {
           </div>
         </main>
       </div>
+
+      {/* Outside .page so the page transition's transform doesn't trap the fixed panel */}
+      <ChatLauncher />
     </div>
+    </ChatProvider>
   );
 }
